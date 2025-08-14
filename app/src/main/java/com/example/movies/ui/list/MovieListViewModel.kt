@@ -19,7 +19,7 @@ class MovieListViewModel @Inject constructor(
     private val _state = MutableStateFlow(MovieListUiState(isLoading = true))
     val state = _state.asStateFlow()
 
-    init { refresh() }
+    init { refresh() } // ekran açılır açılamz çalışır
 
     fun refresh() {
         viewModelScope.launch {

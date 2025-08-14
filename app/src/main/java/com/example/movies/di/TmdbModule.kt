@@ -2,8 +2,6 @@ package com.example.movies.di
 
 import com.example.movies.BuildConfig
 import com.example.movies.data.network.TmdbApi
-import com.example.movies.data.repository.MovieRepositoryImpl
-import com.example.movies.domain.repository.MovieRepository
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
@@ -17,11 +15,12 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 
+//TMDB için network katmanını kuran Hilt modülü.
 @Module
 @InstallIn(SingletonComponent::class)
 object TmdbModule {
 
-    private const val BASE_URL = "https://api.themoviedb.org/3/"
+    private const val BASE_URL = "https://api.themoviedb.org/3/"//retrofitin baseurl’i.
 
     @Provides
     @Singleton
@@ -65,3 +64,4 @@ object TmdbModule {
         retrofit.create(TmdbApi::class.java)
 
 }
+

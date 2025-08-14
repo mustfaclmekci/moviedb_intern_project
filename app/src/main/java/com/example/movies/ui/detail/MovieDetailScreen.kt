@@ -2,6 +2,7 @@
 
 package com.example.movies.ui.detail
 
+import android.annotation.SuppressLint
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -13,10 +14,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.HorizontalDivider
 
+// Hilt ile viewmodeli alıyor, LaunchedEffect ile vm.load(movieId) tetikliyor, state’i toplayıp load error succes üçlemesini UI’da çiziyor.
+@SuppressLint("DefaultLocale")
 @Composable
 fun MovieDetailScreen(
-    movieId: Int,                     // <-- EKLENDİ
+    movieId: Int,
     onBack: () -> Unit,
     vm: MovieDetailViewModel = hiltViewModel()
 ) {
@@ -25,7 +29,7 @@ fun MovieDetailScreen(
         vm.load(movieId)
     }
 
-    val state by vm.state.collectAsState()
+    val state by vm.state.collectAsState() //state değiştikçe ui güncelleniyor (collectAsState)
 
     Scaffold(
         topBar = {

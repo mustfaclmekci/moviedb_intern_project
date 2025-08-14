@@ -2,10 +2,10 @@ package com.example.movies.domain.usecase
 
 import com.example.movies.domain.model.Movie
 import com.example.movies.domain.repository.MovieRepository
-import com.example.movies.util.Resource   // <-- burası önemli
+import com.example.movies.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-
+//detailusecase ile aynı işlev
 class GetPopularMoviesUseCase(
     private val repo: MovieRepository
 ) {

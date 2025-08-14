@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.movies.domain.model.Movie
-
+//poster card film görseli , başlığı ve puanlandırma (star)
 @Composable
 fun PosterCard(
     movie: Movie,
@@ -28,7 +28,7 @@ fun PosterCard(
     onClick: () -> Unit
 ) {
     val shape = RoundedCornerShape(18.dp)
-    var fav by remember { mutableStateOf(false) }
+    var fav by remember { mutableStateOf(false) } // yerel ui state
     val favScale by animateFloatAsState(if (fav) 1.15f else 1f, label = "favScale")
 
     Card(
@@ -39,12 +39,12 @@ fun PosterCard(
     ) {
         Box {
             AsyncImage(
-                model = movie.posterUrl, // Alan adın farklıysa (posterPath vb.) bunu değiştir.
+                model = movie.posterUrl,
                 contentDescription = movie.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(2f / 3f)
+                    .aspectRatio(2f / 3f) //2:3 oranında boyutlandır
                     .clip(shape)
             )
 
@@ -72,7 +72,7 @@ fun PosterCard(
                     .height(90.dp)
                     .background(
                         Brush.verticalGradient(
-                            0f to Color.Transparent,
+                            0f to Color.Transparent, //gradientt kullanarak film başlığını okunabilir bir şekile geld i
                             1f to Color.Black.copy(alpha = 0.55f)
                         )
                     )

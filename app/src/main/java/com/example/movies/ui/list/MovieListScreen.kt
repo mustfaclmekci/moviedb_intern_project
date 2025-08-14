@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3Api::class)
 
 package com.example.movies.ui.list
 
@@ -25,19 +25,19 @@ import com.example.movies.ui.components.ShimmerBox
 @Composable
 fun MovieListScreen(
     onMovieClick: (Int) -> Unit,
-    vm: MovieListViewModel = hiltViewModel()
+    vm: MovieListViewModel = hiltViewModel() //// hilt ile vm'i enjekte et
 ) {
     val state by vm.state.collectAsState()
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            CenterAlignedTopAppBar( //ortalanmış başlık
                 title = { Text("Popüler Filmler") },
                 actions = {
                     IconButton(onClick = { /* TODO: Search açılacaksa buraya */ }) {
                         Icon(Icons.Filled.Search, contentDescription = "Ara")
                     }
-                    IconButton(onClick = vm::refresh) {
+                    IconButton(onClick = vm::refresh) { // yenile butonu
                         Icon(Icons.Filled.Refresh, contentDescription = "Yenile")
                     }
                 }
@@ -47,15 +47,16 @@ fun MovieListScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
 
             when {
-                state.isLoading -> {
+                state.isLoading -> { // yükleniyor durumu ekran yüklenirken gösterilir
+
                     // Shimmer grid
                     LazyVerticalGrid(
-                        columns = GridCells.Adaptive(140.dp),
+                        columns = GridCells.Adaptive(140.dp), //ekran genişliğine göre
                         contentPadding = PaddingValues(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(12) {
+                        items(30) {
                             ShimmerBox(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -65,7 +66,7 @@ fun MovieListScreen(
                     }
                 }
 
-                state.error != null -> {
+                state.error != null -> { // hata durumu
                     ErrorSection(
                         message = state.error ?: "Bir şeyler ters gitti.",
                         onRetry = vm::refresh,
@@ -73,10 +74,10 @@ fun MovieListScreen(
                     )
                 }
 
-                else -> {
+                else -> { //başarılı durumda
                     AnimatedVisibility(
                         visible = state.movies.isNotEmpty(),
-                        enter = fadeIn(animationSpec = tween(300))
+                        enter = fadeIn(animationSpec = tween(300)) // yumuşak giriş
                     ) {
                         MovieGrid(
                             movies = state.movies,
@@ -99,7 +100,7 @@ private fun MovieGrid(
     onMovieClick: (Int) -> Unit
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(140.dp),
+        columns = GridCells.Adaptive(140.dp), // responsive grid
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)

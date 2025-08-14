@@ -14,7 +14,7 @@ sealed class Screen(val route: String) {
     data object List : Screen("movies")
     data object Detail : Screen("movie/{id}") {
         const val ARG_ID = "id"
-        fun createRoute(id: Int) = "movie/$id"
+        fun createRoute(id: Int) = "movie/$id" // gerçek rota tanımlaması
     }
 }
 
@@ -22,12 +22,14 @@ sealed class Screen(val route: String) {
 fun AppNavGraph(
     navController: NavHostController = rememberNavController()
 ) {
+    //başlangıç noktası
     NavHost(
         navController = navController,
-        startDestination = Screen.List.route
+        startDestination = Screen.List.route // uygulama açılınca burası gösterilir
     ) {
         composable(Screen.List.route) {
             MovieListScreen(
+                // kart tıklanınca detay sayfasına geç
                 onMovieClick = { id ->
                     navController.navigate(Screen.Detail.createRoute(id))
                 }
@@ -42,8 +44,8 @@ fun AppNavGraph(
         ) { backStackEntry ->
             val id = backStackEntry.arguments?.getInt(Screen.Detail.ARG_ID) ?: return@composable
             MovieDetailScreen(
-                movieId = id, // <-- ÖNEMLİ
-                onBack = { navController.popBackStack() }
+                movieId = id,
+                onBack = { navController.popBackStack() } // appBar'daki geri ok bastığında geri dön
             )
         }
     }
